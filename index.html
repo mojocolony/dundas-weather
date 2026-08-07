@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Dundas Weather</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="location-button" id="locationButton" type="button" aria-label="Change location">
+        <span class="eyebrow">WEATHER</span>
+        <span class="location-line"><span id="locationName">Dundas</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+        <span class="location-sub" id="locationSub">Ontario, Canada</span>
+      </button>
+      <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh weather" title="Refresh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-live="polite">
+        <div class="hero-primary">
+          <div class="weather-symbol" id="heroSymbol" aria-hidden="true">☀</div>
+          <div>
+            <div class="temperature"><span id="currentTemp">--</span><span class="degree">°</span></div>
+            <div class="condition" id="currentCondition">Loading weather…</div>
+          </div>
+        </div>
+        <div class="hero-secondary">
+          <div><span class="label">FEELS</span><strong><span id="feelsLike">--</span>°</strong></div>
+          <div><span class="label">HIGH / LOW</span><strong><span id="highTemp">--</span>° / <span id="lowTemp">--</span>°</strong></div>
+          <div><span class="label">RAIN</span><strong><span id="rainChance">--</span>%</strong></div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Next 12 hours</h2>
+          <span id="updatedText">Updating…</span>
+        </div>
+        <div class="hourly-strip" id="hourlyStrip" aria-label="Hourly forecast"></div>
+      </section>
+
+      <section class="section-block precip-section">
+        <div class="section-heading">
+          <h2>Precipitation</h2>
+          <span id="precipSummary">—</span>
+        </div>
+        <div class="precip-chart" id="precipChart" aria-label="Hourly precipitation probability"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>7-day forecast</h2>
+        </div>
+        <div class="daily-list" id="dailyList"></div>
+      </section>
+
+      <section class="details-grid section-block">
+        <article class="detail-card">
+          <div class="detail-icon">↗</div>
+          <span class="label">WIND</span>
+          <strong id="windValue">-- km/h</strong>
+          <span class="detail-note" id="windDirection">—</span>
+        </article>
+        <article class="detail-card">
+          <div class="detail-icon">◌</div>
+          <span class="label">HUMIDITY</span>
+          <strong id="humidityValue">--%</strong>
+          <span class="detail-note">relative humidity</span>
+        </article>
+        <article class="detail-card">
+          <div class="detail-icon">↑</div>
+          <span class="label">SUNRISE</span>
+          <strong id="sunriseValue">--:--</strong>
+          <span class="detail-note" id="daylightValue">—</span>
+        </article>
+        <article class="detail-card">
+          <div class="detail-icon">↓</div>
+          <span class="label">SUNSET</span>
+          <strong id="sunsetValue">--:--</strong>
+          <span class="detail-note">local time</span>
+        </article>
+      </section>
+
+      <div class="status-message" id="statusMessage" role="status"></div>
+    </main>
+
+    <footer>
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Location search data by GeoNames via Open-Meteo.
+    </footer>
+  </div>
+
+  <dialog id="locationDialog">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">LOCATION</span>
+          <h2>Change location</h2>
+        </div>
+        <button type="button" class="dialog-close" id="closeLocation" aria-label="Close">×</button>
+      </div>
+      <label for="locationSearch">City or town</label>
+      <div class="search-row">
+        <input id="locationSearch" type="search" placeholder="e.g. Toronto or M5V" autocomplete="off">
+        <button type="button" id="searchLocationButton">Search</button>
+      </div>
+      <div class="location-results" id="locationResults"></div>
+      <button type="button" class="dundas-reset" id="dundasButton">Use Dundas, Ontario</button>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
