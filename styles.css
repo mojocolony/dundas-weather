@@ -54,7 +54,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .temperature { font-size: clamp(82px, 15vw, 142px); line-height: .82; font-weight: 300; letter-spacing: -.075em; white-space: nowrap; }
 .degree { font-size: .45em; vertical-align: top; display: inline-block; margin-left: 4px; letter-spacing: normal; }
 .condition { margin-top: 18px; font-size: clamp(18px, 2.7vw, 25px); font-weight: 560; }
-.hero-secondary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hero-secondary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .hero-secondary > div { border-left: 1px solid var(--line); padding-left: 16px; min-height: 52px; }
 .hero-secondary strong { display: block; margin-top: 8px; font-size: clamp(17px, 2vw, 21px); font-weight: 610; white-space: nowrap; }
 
@@ -118,9 +118,14 @@ dialog::backdrop { background: rgba(10,10,9,.42); backdrop-filter: blur(4px); }
 .location-result span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
 .dundas-reset { width: 100%; }
 
+@media (max-width: 900px) {
+  .hero-secondary { gap: 8px; }
+  .hero-secondary > div { padding-left: 12px; }
+}
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 10px; }
-  .hero-secondary { max-width: 560px; }
+  .hero-secondary { max-width: 680px; }
   .details-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -130,7 +135,7 @@ dialog::backdrop { background: rgba(10,10,9,.42); backdrop-filter: blur(4px); }
   .hero-primary { align-items: flex-start; }
   .weather-symbol { width: 62px; height: 70px; font-size: 56px; margin-top: 3px; }
   .temperature { font-size: 88px; }
-  .hero-secondary { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .hero-secondary { grid-template-columns: repeat(2, 1fr); gap: 18px 0; }
   .hero-secondary > div { padding-left: 10px; }
   .hero-secondary strong { font-size: 15px; }
   .day-row { grid-template-columns: 76px 38px 1fr 62px; gap: 8px; }

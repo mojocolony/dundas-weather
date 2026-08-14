@@ -1,0 +1,11 @@
+Weather v1.1 update package
+
+Replace these files in the existing Weather repository:
+- index.html
+- styles.css
+- app.js
+- manifest.webmanifest
+- service-worker.js
+- README.md
+
+Keep the existing icon-192.png and icon-512.png files unchanged.

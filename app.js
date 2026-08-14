@@ -21,6 +21,7 @@ const els = {
   highTemp: $('highTemp'),
   lowTemp: $('lowTemp'),
   rainChance: $('rainChance'),
+  heroHumidity: $('heroHumidity'),
   hourlyStrip: $('hourlyStrip'),
   precipChart: $('precipChart'),
   precipSummary: $('precipSummary'),
@@ -134,9 +135,11 @@ function renderWeather(data) {
   els.highTemp.textContent = round(d.temperature_2m_max[0]);
   els.lowTemp.textContent = round(d.temperature_2m_min[0]);
   els.rainChance.textContent = round(d.precipitation_probability_max[0] ?? 0);
+  const humidity = `${round(c.relative_humidity_2m)}%`;
+  els.heroHumidity.textContent = humidity;
   els.windValue.textContent = `${round(c.wind_speed_10m)} km/h`;
   els.windDirection.textContent = directionName(c.wind_direction_10m);
-  els.humidityValue.textContent = `${round(c.relative_humidity_2m)}%`;
+  els.humidityValue.textContent = humidity;
   els.sunriseValue.textContent = formatClock(d.sunrise[0]);
   els.sunsetValue.textContent = formatClock(d.sunset[0]);
   els.daylightValue.textContent = daylightLength(d.sunrise[0], d.sunset[0]);
@@ -241,8 +244,8 @@ function describeWeather(code, isDay = true) {
     1: [isDay ? '🌤' : '☾', 'Mostly clear'],
     2: ['⛅', 'Partly cloudy'],
     3: ['☁', 'Overcast'],
-    45: ['〰', 'Fog'],
-    48: ['〰', 'Rime fog'],
+    45: ['🌫', 'Fog'],
+    48: ['🌫', 'Rime fog'],
     51: ['🌦', 'Light drizzle'],
     53: ['🌦', 'Drizzle'],
     55: ['🌧', 'Heavy drizzle'],
