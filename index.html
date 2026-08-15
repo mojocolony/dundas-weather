@@ -43,19 +43,19 @@
       </div>
 
       <div class="hero-secondary">
-        <div>
+        <div class="hero-stat">
           <span class="label">FEELS</span>
           <strong><span id="feelsLike">--</span>°</strong>
         </div>
-        <div>
+        <div class="hero-stat">
           <span class="label">HIGH / LOW</span>
           <strong><span id="highTemp">--</span>° / <span id="lowTemp">--</span>°</strong>
         </div>
-        <div>
+        <div class="hero-stat">
           <span class="label">RAIN</span>
           <strong><span id="rainChance">--</span>%</strong>
         </div>
-        <div>
+        <div class="hero-stat">
           <span class="label">HUMIDITY</span>
           <strong id="heroHumidity">--%</strong>
         </div>
@@ -95,9 +95,9 @@
         </div>
         <div class="detail-card">
           <div class="detail-icon" aria-hidden="true">◌</div>
-          <span class="label">HUMIDITY</span>
-          <strong id="humidityValue">--%</strong>
-          <span class="detail-note">relative humidity</span>
+          <span class="label">AIR QUALITY</span>
+          <strong id="airQualityValue">--</strong>
+          <span class="detail-note" id="airQualityNote">Loading…</span>
         </div>
         <div class="detail-card">
           <div class="detail-icon" aria-hidden="true">↑</div>
@@ -117,7 +117,7 @@
     </section>
 
     <footer>
-      Weather v1.1 · Weather data by
+      Weather v1.2 · Weather data by
       <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
       Location search data by GeoNames via Open-Meteo.
     </footer>

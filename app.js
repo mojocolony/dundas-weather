@@ -29,7 +29,8 @@ const els = {
   updatedText: $('updatedText'),
   windValue: $('windValue'),
   windDirection: $('windDirection'),
-  humidityValue: $('humidityValue'),
+  airQualityValue: $('airQualityValue'),
+  airQualityNote: $('airQualityNote'),
   sunriseValue: $('sunriseValue'),
   sunsetValue: $('sunsetValue'),
   daylightValue: $('daylightValue'),
@@ -102,28 +103,50 @@ function forecastUrl(location) {
   return `https://api.open-meteo.com/v1/forecast?${params}`;
 }
 
+function airQualityUrl(location) {
+  const params = new URLSearchParams({
+    latitude: location.latitude,
+    longitude: location.longitude,
+    timezone: 'auto',
+    current: ['us_aqi'].join(','),
+  });
+  return `https://air-quality-api.open-meteo.com/v1/air-quality?${params}`;
+}
+
 async function fetchWeather() {
   setLocationHeader();
   els.refreshButton.classList.add('loading');
   setStatus('Updating forecast…');
   try {
-    const response = await fetch(forecastUrl(currentLocation));
-    if (!response.ok) throw new Error(`Weather request failed (${response.status})`);
-    const data = await response.json();
+    const [weatherResponse, airResponse] = await Promise.all([
+      fetch(forecastUrl(currentLocation)),
+      fetch(airQualityUrl(currentLocation)).catch(() => null),
+    ]);
+
+    if (!weatherResponse.ok) throw new Error(`Weather request failed (${weatherResponse.status})`);
+    const data = await weatherResponse.json();
     if (!data.current || !data.hourly || !data.daily) throw new Error('The weather service returned incomplete data.');
+
+    let airData = null;
+    if (airResponse && airResponse.ok) {
+      airData = await airResponse.json();
+    }
+
     currentWeatherData = data;
-    renderWeather(data);
+    renderWeather(data, airData);
     setStatus('');
   } catch (error) {
     console.error(error);
     setStatus('Could not update the weather. Check your internet connection and try Refresh.', true);
     els.currentCondition.textContent = 'Weather unavailable';
+    els.airQualityValue.textContent = '—';
+    els.airQualityNote.textContent = 'Unavailable';
   } finally {
     els.refreshButton.classList.remove('loading');
   }
 }
 
-function renderWeather(data) {
+function renderWeather(data, airData) {
   const c = data.current;
   const d = data.daily;
   const descriptor = describeWeather(c.weather_code, c.is_day === 1);
@@ -139,17 +162,39 @@ function renderWeather(data) {
   els.heroHumidity.textContent = humidity;
   els.windValue.textContent = `${round(c.wind_speed_10m)} km/h`;
   els.windDirection.textContent = directionName(c.wind_direction_10m);
-  els.humidityValue.textContent = humidity;
   els.sunriseValue.textContent = formatClock(d.sunrise[0]);
   els.sunsetValue.textContent = formatClock(d.sunset[0]);
   els.daylightValue.textContent = daylightLength(d.sunrise[0], d.sunset[0]);
 
+  renderAirQuality(airData);
   renderHourly(data);
   renderPrecip(data);
   renderDaily(data);
 
   const update = new Date(c.time);
   els.updatedText.textContent = `Updated ${update.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}`;
+}
+
+function renderAirQuality(airData) {
+  const aqi = Number(airData?.current?.us_aqi);
+  if (!Number.isFinite(aqi)) {
+    els.airQualityValue.textContent = '—';
+    els.airQualityNote.textContent = 'Unavailable';
+    return;
+  }
+  const rounded = Math.round(aqi);
+  const { label, note } = describeAirQuality(rounded);
+  els.airQualityValue.textContent = String(rounded);
+  els.airQualityNote.textContent = `${label} · ${note}`;
+}
+
+function describeAirQuality(aqi) {
+  if (aqi <= 50) return { label: 'Good', note: 'US AQI' };
+  if (aqi <= 100) return { label: 'Moderate', note: 'US AQI' };
+  if (aqi <= 150) return { label: 'Unhealthy for sensitive groups', note: 'US AQI' };
+  if (aqi <= 200) return { label: 'Unhealthy', note: 'US AQI' };
+  if (aqi <= 300) return { label: 'Very unhealthy', note: 'US AQI' };
+  return { label: 'Hazardous', note: 'US AQI' };
 }
 
 function currentHourlyIndex(hourlyTimes, currentTime) {

@@ -1,4 +1,4 @@
-Weather v1.1 update package
+Weather v1.2 update package
 
 Replace these files in the existing Weather repository:
 - index.html

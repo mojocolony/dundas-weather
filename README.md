@@ -1,6 +1,6 @@
 # Weather
 
-Version 1.1.
+Version 1.2.
 
 A small browser weather app powered by Open-Meteo. No API key is required.
 
@@ -8,12 +8,13 @@ A small browser weather app powered by Open-Meteo. No API key is required.
 
 Dundas, Ontario, Canada (43.263771, -79.95237). The app also includes Canadian location search and remembers the last selected location in the browser.
 
-## Version 1.1 changes
+## Version 1.2 changes
 
-- App name changed from “Dundas Weather” to “Weather”.
-- Humidity added to the main current-conditions summary.
-- Visible version number added to the footer.
-- Service-worker cache version bumped so the update is picked up promptly.
+- Fixed the top summary bar so the values line up more consistently.
+- Kept humidity in the top summary.
+- Replaced the lower humidity card with Air Quality.
+- Added current US AQI-based air-quality status from Open-Meteo.
+- Bumped the service-worker cache version so the update is picked up promptly.
 
 ## Try it locally
 
@@ -26,4 +27,5 @@ Upload the files in this folder to the root of a GitHub repository. Then enable 
 ## Data
 
 Weather forecasts: Open-Meteo Weather Forecast API.
+Air quality: Open-Meteo Air Quality API.
 Location search: Open-Meteo Geocoding API (GeoNames data).
